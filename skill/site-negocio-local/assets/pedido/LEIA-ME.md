@@ -1,14 +1,15 @@
 # Pedido com sacola (restaurante, lanchonete, loja)
 
 Quando o cliente precisa montar um pedido com vários itens, em vez de agendar um horário.
-Testado no site de demonstração da Lume Pizzaria.
+Testado nos sites de demonstração da Lume Pizzaria e da Tostado Burger: na hamburgueria,
+entrou sem mudar uma linha do JavaScript, só a configuração do `whatsapp.js`.
 
 | Arquivo | Vai para | O que faz |
 |---|---|---|
 | `whatsapp.js` | `js/whatsapp.js` | Número, mensagem do pedido e links gerais (`a[data-pedido]`). Substitui o `whatsapp.js` de agendamento. |
 | `sacola.js` | `js/sacola.js` | Sacola só na memória da página: os botões do cardápio somam itens, o painel ajusta quantidades, entrega/retirada, pagamento e observação. |
 | `sacola.html` | `index.html` | Exemplo dos botões do cardápio + barra fixa + painel (`<dialog>`). |
-| `sacola.css` | `css/style.css` | Estilos base e estados. Adapte cores e fontes à identidade. |
+| `sacola.css` | `css/style.css` | Estilos base e estados. Adapte cores e fontes à identidade (as variáveis são as da pizzaria). |
 | `../horario.js` | `js/horario.js` | Opcional: avisa na sacola quando a loja está fechada. |
 
 No `main.js`:
