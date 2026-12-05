@@ -1,0 +1,60 @@
+<!-- SACOLA DO PEDIDO: cole antes de </body>. Funciona com js/sacola.js + js/whatsapp.js (pedido).
+     Troque os textos de pagamento e de entrega pelos do cliente. -->
+
+<!-- 1) No cardápio, cada tamanho/opção é um botão. O preço escrito nele é a única fonte do preço:
+        a sacola e a mensagem leem esse texto. data-tamanho é opcional; data-tipo="bebida" troca o ícone. -->
+<div class="opcoes">
+  <button type="button" class="opcao" data-item="Margherita" data-tamanho="média"><span class="opcao-tam">Média</span><span class="opcao-preco">R$ 49</span></button>
+  <button type="button" class="opcao" data-item="Margherita" data-tamanho="grande"><span class="opcao-tam">Grande</span><span class="opcao-preco">R$ 62</span></button>
+</div>
+<button type="button" class="opcao" data-item="Refrigerante lata" data-tipo="bebida"><span class="opcao-tam">Lata</span><span class="opcao-preco">R$ 7</span></button>
+
+<!-- 2) Sem JavaScript os botões não fazem nada: mostre este aviso (o CSS o esconde com .js). -->
+<p class="cardapio-sem-js">Para pedir, toque em <a href="https://wa.me/55DDXXXXXXXXX" target="_blank" rel="noopener noreferrer">Pedir pelo WhatsApp</a> e diga os itens.</p>
+
+<!-- 3) Barra fixa e painel da sacola -->
+  <div class="sacola-barra" id="sacola-barra" hidden>
+    <button type="button" class="sacola-abrir" id="sacola-abrir" aria-haspopup="dialog">
+      <span class="sacola-qtd" id="sacola-qtd">0</span>
+      <span class="sacola-txt">Ver pedido</span>
+      <span class="sacola-total" id="sacola-total-barra">R$ 0</span>
+    </button>
+  </div>
+  <p class="sr" id="sacola-anuncio" aria-live="polite"></p>
+
+  <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
+    <div class="sacola-cabeca">
+      <h2 id="sacola-titulo">Seu pedido</h2>
+      <button type="button" class="sacola-fechar" id="sacola-fechar" aria-label="Fechar o pedido">×</button>
+    </div>
+    <ul class="sacola-itens" id="sacola-itens"></ul>
+    <p class="sacola-vazia" id="sacola-vazia">A sacola está vazia. Toque no tamanho de uma pizza para começar.</p>
+    <p class="sacola-soma"><span>Total dos itens</span><strong id="sacola-total">R$ 0</strong></p>
+
+    <fieldset class="campo">
+      <legend>Como você quer receber?</legend>
+      <div class="escolhas">
+        <label class="escolha"><input type="radio" name="modo" value="entrega" checked> Entrega</label>
+        <label class="escolha"><input type="radio" name="modo" value="retirada"> Retirada no balcão</label>
+      </div>
+    </fieldset>
+    <div class="campo" id="campo-endereco">
+      <label for="endereco">Endereço de entrega</label>
+      <input id="endereco" type="text" autocomplete="street-address" placeholder="Rua, número e bairro" maxlength="120">
+    </div>
+    <fieldset class="campo">
+      <legend>Pagamento na entrega ou na retirada</legend>
+      <div class="escolhas">
+        <label class="escolha"><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+        <label class="escolha"><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+        <label class="escolha"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+      </div>
+    </fieldset>
+    <div class="campo">
+      <label for="observacao">Observação <small>opcional</small></label>
+      <input id="observacao" type="text" placeholder="Ex.: sem cebola, troco para R$ 100" maxlength="120">
+    </div>
+
+    <p class="sacola-taxa" id="sacola-aviso">A taxa de entrega é informada na conversa, conforme o endereço.</p>
+    <a class="botao botao-brasa sacola-enviar" id="sacola-enviar" href="https://wa.me/55DDXXXXXXXXX" target="_blank" rel="noopener noreferrer">Enviar pedido pelo WhatsApp<span class="sr"> (abre o WhatsApp)</span></a>
+  </dialog>
