@@ -10,7 +10,7 @@ começar do mesmo nível.
 | `skill/site-negocio-local/` | A skill: o método completo. O Claude lê sozinho quando o assunto é site de negócio local. |
 | `prompts/` | Textos prontos para colar no Claude, um para cada momento do projeto. |
 | `templates/` | `CLAUDE.md` (regras de cada projeto novo) e `briefing.md` (o que pedir ao cliente). |
-| `ferramentas/` | Testes: screenshots antes/depois, comparação pixel a pixel e conferência da mensagem do WhatsApp. |
+| `ferramentas/` | Testes: screenshots antes/depois, comparação pixel a pixel, conferência da mensagem do WhatsApp (agendamento e sacola) e imagem de compartilhamento. |
 
 ## Como instalar a skill
 
@@ -62,6 +62,18 @@ python3 diff.py antes depois
 node msg.js
 ```
 
+Site com sacola de pedido (restaurante, lanchonete):
+
+```bash
+node msg.js --sacola
+```
+
+Imagem de compartilhamento 1200x630 tirada da abertura do site:
+
+```bash
+node og.js ../caminho-do-site/img/compartilhar.jpg
+```
+
 ## As regras que vieram de erros reais
 
 - Visual só muda com a sua aprovação. "Limpar" o site tirando ornamentos piorou o resultado.
@@ -69,4 +81,6 @@ node msg.js
 - Mensagem do WhatsApp sem `*negrito*` e com link `api.whatsapp.com/send`.
 - Depois de publicar, teste em aba anônima: o cache esconde a versão nova por ~10 min.
 - Nunca empilhar CSS de correção no fim do arquivo; nomes de classe com o nome do componente.
+- Restaurante ou lanchonete: a sacola pronta está em `skill/site-negocio-local/assets/pedido/`.
+- Site de demonstração: faixa de aviso, `noindex`, número 5500000000000 e nenhuma avaliação inventada.
 - Domínio no CPF/CNPJ do dono do negócio, com você como contato técnico.

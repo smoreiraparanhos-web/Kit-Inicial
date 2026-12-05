@@ -32,20 +32,40 @@ Estas regras vêm de erros reais; respeitá-las vale mais do que qualquer técni
 - **Só conteúdo real.** Preços, fotos, avaliações, endereço e horários vêm do cliente. Nunca
   invente número, preço, depoimento ou "mais de X clientes". Se faltar algo, deixe claro no
   código e no relatório que é provisório (ex.: foto de banco de imagens) e diga como trocar.
+  A única exceção é o site de demonstração (veja "Modo demonstração").
 - **Sem ambiguidade, sem palavra sobrando, sem repetir a mesma informação** em dois lugares
   da mesma dobra. Leia cada frase perguntando: alguém poderia entender o contrário?
   (Ex. real: "Melhor corte pelo menor preço não existe" soava como crítica ao próprio preço.)
 - **O nome da marca escrito de um único jeito** em todo lugar (título, rodapé, JSON-LD, docs),
   igual ao do Google e do Instagram.
 
+## Modo demonstração
+
+Para mostrar a um cliente em potencial antes de fechar, ou para testar o kit, o site pode ter
+conteúdo fictício, desde que **ninguém possa confundir com um negócio real**:
+
+- Faixa no topo: "Demonstração · <negócio> fictício, com preços e endereço ilustrativos".
+- `<meta name="robots" content="noindex">` em todas as páginas: o Google não indexa.
+- WhatsApp `5500000000000` (DDD 00 não existe): nenhum teste chega a uma pessoa real.
+- Preços plausíveis para a região, endereço inventado sem número de rua real conhecido.
+- Mesmo na demonstração, **nada de avaliações, notas ou "mais de X clientes"**: o cliente
+  pode achar que é para manter. Sem seção de avaliações até existirem avaliações reais.
+- LEIA-ME começa com "NEGÓCIO FICTÍCIO" e lista tudo o que precisa trocar.
+- Sem domínio: sitemap e robots com `SEU-DOMINIO`, como pendência (ver checklist).
+
+Ao virar site real, tire a faixa e o `noindex` e troque número, preços e endereço.
+
 ## Fluxo
 
 1. **Briefing** — preencha `references/briefing.md` com o que o usuário passou. Pergunte só o
    que faltar e for bloqueante (nome, WhatsApp, serviços e preços, endereço, horário, fotos).
 2. **Estrutura** — siga `references/padrao-tecnico.md`: arquivos, HTML, CSS, JS, segurança.
-3. **WhatsApp** — siga `references/whatsapp.md` e parta de `assets/whatsapp.js`.
+3. **WhatsApp** — siga `references/whatsapp.md`. Agendamento (barbearia, salão, clínica):
+   parta de `assets/whatsapp.js`. Pedido com vários itens (restaurante, lanchonete, loja):
+   parta de `assets/pedido/` (sacola pronta; leia o LEIA-ME de lá).
 4. **Verificação** — rode o checklist de `references/checklist-entrega.md` antes de dizer que
-   terminou. Mostre screenshots (desktop e celular) ao usuário.
+   terminou. Olhe os screenshots você mesmo (os testes automáticos não veem sobreposição nem
+   botão fora da primeira tela) e mostre desktop e celular ao usuário.
 5. **Publicação** — branch + PR com descrição clara; o merge é dele. Lembre-o de testar em aba
    anônima (cache do GitHub Pages dura ~10 min).
 
@@ -66,4 +86,5 @@ Estas regras vêm de erros reais; respeitá-las vale mais do que qualquer técni
 | `references/padrao-tecnico.md` | Ao criar ou reorganizar arquivos, HTML, CSS, JS, CSP |
 | `references/whatsapp.md` | Qualquer coisa envolvendo links ou mensagem do WhatsApp |
 | `references/checklist-entrega.md` | Antes de entregar ou abrir PR |
-| `assets/` | Arquivos-base para copiar no projeto (whatsapp.js, script do head, _headers, robots, sitemap, LEIA-ME do cliente) |
+| `assets/` | Arquivos-base para copiar no projeto (whatsapp.js, horario.js, script do head, _headers, robots, sitemap, LEIA-ME do cliente) |
+| `assets/pedido/` | Sacola de pedido pelo WhatsApp: JS, HTML, CSS e instruções |
