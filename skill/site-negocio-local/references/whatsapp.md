@@ -54,10 +54,32 @@ Quais horários estão livres?
 | Loja | "tenho interesse neste produto" | produto, tamanho/cor, valor | "Tem disponível?" |
 | Serviço sob orçamento | "quero um orçamento" | serviço, bairro, prazo desejado | "Qual o valor e quando pode vir?" |
 
-Para pedidos com carrinho, guarde o carrinho só na memória da página (sem cookie, sem banco)
-e monte a mensagem no clique.
+## Pedido com sacola
+
+Para restaurante, lanchonete ou loja, parta de `assets/pedido/` (já testado). Guarda a sacola
+só na memória da página (sem cookie, sem banco) e monta a mensagem a cada mudança:
+
+```
+Olá! 👋 Vim pelo site e quero fazer um pedido.
+
+🍕 2x Margherita grande · R$ 124
+🥤 1x Refrigerante lata · R$ 7
+
+💰 Total dos itens: R$ 131
+🛵 Entrega: Rua Exemplo, 45, ap 12
+💳 Pagamento: Pix
+📝 Observação: Sem cebola na metade
+
+Qual o valor da entrega e o tempo de espera?
+```
+
+- "Total dos itens", não "Total": a taxa de entrega é combinada na conversa.
+- Retirada troca a linha de entrega por "🏃 Retirada no balcão" e a pergunta por
+  "Em quanto tempo fica pronto?".
+- Fora do horário, a sacola avisa e deixa enviar ("respondemos quando abrirmos").
 
 ## Teste automático
 
-`ferramentas/msg.js` do kit abre o site, clica nos links e decodifica a mensagem gerada.
+`ferramentas/msg.js` do kit abre o site, lê os links e decodifica a mensagem gerada.
+Com sacola: `node msg.js --sacola` põe itens, abre o painel e lê o botão de enviar.
 Rode depois de qualquer mudança em `whatsapp.js` ou na tabela de preços.

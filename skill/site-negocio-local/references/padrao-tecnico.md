@@ -15,9 +15,11 @@ _config.yml           tira docs/ e LEIA-ME do site público no GitHub Pages
 css/style.css         um arquivo, organizado por seção na ordem da página
 fonts/                fontes servidas pelo próprio site (woff2, só subconjunto latino) + licença
 img/                  WebP em duas larguras (480 e 900) + JPG 1200x630 para compartilhar
+                      (sem foto boa? ferramentas/og.js tira da abertura do site)
 js/main.js            ponto de entrada: importa os módulos e inicia cada um em try/catch
 js/whatsapp.js        número e mensagem (ver whatsapp.md)
-js/horario.js         horário, feriados, placa aberto/fechado (se o negócio precisar)
+js/horario.js         horário e aviso aberto/fechado (parta de assets/horario.js)
+js/sacola.js          pedido com vários itens (parta de assets/pedido/)
 js/<módulo>.js        um arquivo por responsabilidade (galeria, mapa, efeitos...)
 docs/                 decisões e pendências que não vão para o site
 LEIA-ME.txt           manual para quem mantém: onde mudar preço, horário, número, fotos
