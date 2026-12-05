@@ -1,0 +1,16 @@
+<!-- Cole no <head>, logo após o <meta charset>. -->
+<!-- CSP: só recursos do próprio site; o único site de fora é o mapa do Google, carregado quando a pessoa pede.
+     Se mudar o script abaixo, gere o novo hash (comando no fim deste arquivo) e troque aqui e no _headers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5bQyKfRGejrFDYdUE4cIVnwUvpP7eEXoW67so6WFe2g='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- marca que o JavaScript roda; se os módulos não confirmarem em 3 s, tira a marca e tudo aparece sem animação -->
+<script>var h=document.documentElement;h.classList.add('js');setTimeout(function(){if(!h.hasAttribute('data-modulos'))h.classList.remove('js')},3000)</script>
+
+<!-- No fim do <body>: -->
+<!-- <script src="js/main.js?v=1" type="module"></script> -->
+
+<!-- Gerar o hash do script:
+printf '%s' "$(sed -n 's|.*<script>\(var h=[^<]*\)</script>.*|\1|p' index.html)" | openssl dgst -sha256 -binary | base64
+-->

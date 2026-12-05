@@ -1,0 +1,27 @@
+NOME DO NEGÓCIO — SITE
+
+SOBRE O NEGÓCIO
+(cole aqui o briefing preenchido)
+
+O QUE TEM NESTA PASTA
+index.html               página única do site
+privacidade.html         política de privacidade
+css/style.css            visual, organizado por seção na ordem da página
+js/main.js               ponto de entrada: liga os módulos
+js/whatsapp.js           número do WhatsApp e texto da mensagem
+img/                     fotos em WebP (480 e 900 px de largura)
+_headers                 cabeçalhos de segurança (valem no Cloudflare Pages/Netlify)
+
+COMO MUDAR
+Preço ou serviço:   index.html, tabela de preços. Mudou o nome? Mude também o data-servico
+                    do mesmo link. Mudou o menor/maior preço? Ajuste priceRange no <head>.
+Número/mensagem:    js/whatsapp.js (bloco CONFIGURE AQUI).
+Horário:            tabela no index.html, rodapé, JSON-LD do <head> e js/horario.js.
+Fotos:              mesmo nome de arquivo, nas duas larguras.
+
+DEPOIS DE MUDAR CSS OU JS
+Aumente o número ?v= em todos os lugares (index.html, privacidade.html e imports de
+js/main.js), ex.: ?v=3 vira ?v=4. Teste numa aba anônima.
+
+PROVISÓRIO
+(liste o que ainda não é real e quem vai fornecer)
