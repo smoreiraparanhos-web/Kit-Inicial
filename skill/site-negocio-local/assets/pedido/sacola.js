@@ -20,7 +20,6 @@ export function iniciarSacola() {
     endereco: $('endereco'), campoEndereco: $('campo-endereco'), observacao: $('observacao'),
     aviso: $('sacola-aviso'), anuncio: $('sacola-anuncio'),
   };
-  const AVISO_TAXA = el.aviso.textContent;
   // chave "Margherita|grande" → { nome, tipo, preco, qtd }; a ordem de inserção é a ordem do pedido
   const sacola = new Map();
   let fechadoAgora = '';
@@ -76,7 +75,8 @@ export function iniciarSacola() {
 
     const modo = valor('modo');
     el.campoEndereco.hidden = modo !== 'entrega';
-    el.aviso.textContent = [modo === 'entrega' ? AVISO_TAXA : '', fechadoAgora].filter(Boolean).join(' ');
+    // só o aviso de fechado: a mensagem já pergunta o valor da entrega
+    el.aviso.textContent = fechadoAgora;
     el.aviso.hidden = !el.aviso.textContent;
 
     el.enviar.href = linkWhatsApp(mensagemPedido({

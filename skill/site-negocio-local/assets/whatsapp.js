@@ -20,7 +20,7 @@ const SELETOR_PRECO = '.servico-preco';
 const LIMITE = 80;
 const limpar = (texto) => String(texto ?? '').replace(/\s+/g, ' ').trim().slice(0, LIMITE);
 
-// Preço como aparece na tabela, normalizado: "R$ 35" ou "a combinar".
+// Preço como aparece na tabela, normalizado: "R$ 35" ou "a partir de R$ 35".
 export function precoDoLink(link) {
   return limpar(link.querySelector(SELETOR_PRECO)?.textContent).replace(/^R\$\s*/, 'R$ ');
 }

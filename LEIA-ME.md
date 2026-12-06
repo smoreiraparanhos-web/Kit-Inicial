@@ -82,5 +82,6 @@ node og.js ../caminho-do-site/img/compartilhar.jpg
 - Depois de publicar, teste em aba anônima: o cache esconde a versão nova por ~10 min.
 - Nunca empilhar CSS de correção no fim do arquivo; nomes de classe com o nome do componente.
 - Restaurante ou lanchonete: a sacola pronta está em `skill/site-negocio-local/assets/pedido/`.
-- Site de demonstração: faixa de aviso, `noindex`, número 5500000000000 e nenhuma avaliação inventada.
+- Site pronto para vender, mesmo em teste: nada de "demonstração", "fictício", "ilustrativo", "a combinar" nem frases explicando a mecânica na página.
+- Site de demonstração: `noindex`, número 5500000000000, nenhuma avaliação inventada; o aviso de fictício fica só no código e no LEIA-ME.
 - Domínio no CPF/CNPJ do dono do negócio, com você como contato técnico.

@@ -8,6 +8,9 @@ Item que não se aplica ao site (não tem ficha, não tem galeria), pule e diga 
       Site de demonstração: siga "Modo demonstração" do SKILL.md.
 - [ ] Nome da marca escrito de um único jeito em todo o site e nos docs.
 - [ ] Cada frase lida em voz alta: nada ambíguo, nada repetido na mesma dobra.
+- [ ] Texto visível lido como cliente final: nenhum "demonstração", "teste", "fictício",
+      "ilustrativo" ou "a combinar" (também no título da aba, na descrição e no rodapé),
+      e nenhuma frase explicando a mecânica do site.
 - [ ] Horários iguais em todos os lugares: tabela, rodapé, JSON-LD e `horario.js`, se houver.
 - [ ] `priceRange` do JSON-LD bate com o menor e o maior preço da tabela ou do cardápio.
 

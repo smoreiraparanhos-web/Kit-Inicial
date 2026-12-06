@@ -17,7 +17,7 @@ Copie o resultado para o `LEIA-ME.txt` do projeto (seção "Sobre o negócio").
 - Número do WhatsApp comercial (com DDD):
 
 ## Conteúdo real disponível
-- Serviços/produtos e preços (lista completa; "a combinar" quando não houver preço fixo):
+- Serviços/produtos e preços (lista completa; sem preço fixo, peça o valor inicial e use "a partir de R$ X", nunca "a combinar"):
 - Fotos (de quem são, quantas, quando foram tiradas):
 - Avaliações (prints do Google; nota e total):
 - Endereço completo e CEP:
