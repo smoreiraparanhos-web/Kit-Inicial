@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 
 const [, , saida = 'compartilhar.jpg', url = 'http://localhost:8811/'] = process.argv;
 // o que não entra na imagem: faixa de aviso, menu, botões e textos longos da abertura
-const ESCONDER = '.aviso-demo, .topo, header[class], .sacola-barra, .abertura-faixa, .abertura-acoes, .abertura-sub';
+const ESCONDER = '.topo, header[class], .sacola-barra, .abertura-faixa, .abertura-acoes, .abertura-sub';
 
 (async () => {
   const navegador = await chromium.launch();
