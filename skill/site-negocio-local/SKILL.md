@@ -26,6 +26,9 @@ Estas regras vêm de erros reais; respeitá-las vale mais do que qualquer técni
 - **Nunca faça merge no site publicado sem ele pedir.** Trabalhe em branch, abra PR, explique.
 - **Explique o porquê** de cada decisão técnica importante: ele está aprendendo e quer autonomia.
 - Responda em português do Brasil.
+- **Entregue o nível avançado na primeira versão.** Ele não quer guiar detalhe por detalhe:
+  antes de mostrar, revise o site inteiro sozinho (texto, layout, celular) e corrija o que
+  estiver fraco, sem esperar o próximo pedido.
 
 ## Princípios de conteúdo
 
@@ -33,6 +36,11 @@ Estas regras vêm de erros reais; respeitá-las vale mais do que qualquer técni
   invente número, preço, depoimento ou "mais de X clientes". Se faltar algo, deixe claro no
   código e no relatório que é provisório (ex.: foto de banco de imagens) e diga como trocar.
   A única exceção é o site de demonstração (veja "Modo demonstração").
+- **Site pronto para vender, mesmo em teste.** O texto visível (página, título da aba,
+  descrição de busca, rodapé, privacidade) nunca diz "demonstração", "teste", "fictício",
+  "ilustrativo" nem "a combinar", e não explica a mecânica ("toque no tamanho e o item vai
+  para o pedido", "o duplo leva dois discos"). Quem visita entende sozinho. Nota para quem
+  programa vai em comentário no código ou no LEIA-ME.
 - **Sem ambiguidade, sem palavra sobrando, sem repetir a mesma informação** em dois lugares
   da mesma dobra. Leia cada frase perguntando: alguém poderia entender o contrário?
   (Ex. real: "Melhor corte pelo menor preço não existe" soava como crítica ao próprio preço.)
@@ -42,10 +50,11 @@ Estas regras vêm de erros reais; respeitá-las vale mais do que qualquer técni
 ## Modo demonstração
 
 Para mostrar a um cliente em potencial antes de fechar, ou para testar o kit, o site pode ter
-conteúdo fictício, desde que **ninguém possa confundir com um negócio real**:
+conteúdo fictício. A página continua com cara de negócio pronto (nenhum aviso visível de
+demonstração, veja "Site pronto para vender"); a proteção fica no que não aparece:
 
-- Faixa no topo: "Demonstração · <negócio> fictício, com preços e endereço ilustrativos".
 - `<meta name="robots" content="noindex">` em todas as páginas: o Google não indexa.
+- Comentário no código e LEIA-ME dizendo que o negócio é fictício.
 - WhatsApp `5500000000000` (DDD 00 não existe): nenhum teste chega a uma pessoa real.
 - Preços plausíveis para a região, endereço inventado sem número de rua real conhecido.
 - Mesmo na demonstração, **nada de avaliações, notas ou "mais de X clientes"**: o cliente
@@ -53,7 +62,7 @@ conteúdo fictício, desde que **ninguém possa confundir com um negócio real**
 - LEIA-ME começa com "NEGÓCIO FICTÍCIO" e lista tudo o que precisa trocar.
 - Sem domínio: sitemap e robots com `SEU-DOMINIO`, como pendência (ver checklist).
 
-Ao virar site real, tire a faixa e o `noindex` e troque número, preços e endereço.
+Ao virar site real, tire o `noindex` e troque número, preços e endereço.
 
 ## Fluxo
 

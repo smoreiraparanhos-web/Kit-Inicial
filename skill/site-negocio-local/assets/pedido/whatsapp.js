@@ -38,7 +38,7 @@ export function mensagemPedido({ itens = [], modo = 'entrega', endereco = '', pa
   const total = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
   const entrega = modo === 'retirada'
     ? '🏃 Retirada no balcão'
-    : `🛵 Entrega: ${limpar(endereco) || 'endereço a combinar'}`;
+    : limpar(endereco) && `🛵 Entrega: ${limpar(endereco)}`;  // sem endereço, a linha não vai
   const detalhes = [
     `💰 Total dos itens: ${reais(total)}`,
     entrega,
