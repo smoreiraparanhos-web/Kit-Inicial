@@ -129,6 +129,12 @@ html:not(.js) .opcao { pointer-events: none; }
   padding: .7rem 0;
   border-bottom: 1px dashed rgba(42, 26, 18, .2);
 }
+/* celular: o nome ganha a linha inteira; quantidade e preço ficam embaixo, sem espremer o nome */
+@media (max-width: 480px) {
+  .sacola-item { grid-template-columns: minmax(0, 1fr) auto; row-gap: .4rem; }
+  .sacola-item-nome { grid-column: 1 / -1; }
+  .sacola-item .passo-qtd { justify-self: start; }
+}
 .sacola-item-nome { font-weight: 600; }
 .sacola-item-preco { text-align: right; font-variant-numeric: tabular-nums; }
 .passo-qtd { display: inline-flex; align-items: center; gap: .2rem; border: 1px solid rgba(42, 26, 18, .25); border-radius: 999px; }
@@ -171,4 +177,4 @@ html:not(.js) .opcao { pointer-events: none; }
 .sacola-enviar { width: 100%; margin-top: 1rem; }
 .sacola-enviar[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 @keyframes subir { from { opacity: 0; transform: translateY(16px); } }
-/* o botão de enviar usa as classes de botão do site (.botao .botao-brasa no site de teste) */
+/* o botão de enviar usa a classe do botão principal do site (ver sacola.html) */

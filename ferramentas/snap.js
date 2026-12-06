@@ -10,9 +10,12 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 
 const [, , saida = 'snap', url = 'http://localhost:8811/'] = process.argv;
-const RELOGIO = '2026-12-04T15:26:00-03:00'; // sexta à tarde: casa aberta, ficha com períodos
-// elementos fixos na tela aparecem repetidos no print da página inteira: esconda-os
-const ESCONDER = '.topo, header[class], .barra-agendar, .sacola-barra';
+// sexta à tarde: casa aberta, ficha com períodos. Para negócio da noite, troque na linha de comando:
+//   RELOGIO=2026-12-04T20:00:00-03:00 node snap.js aberto
+const RELOGIO = process.env.RELOGIO || '2026-12-04T15:26:00-03:00';
+// Elementos fixos na tela (topo grudado, barra da sacola) aparecem repetidos no print da página
+// inteira. Eles são achados pelo CSS calculado: position fixed, ou sticky direto no <body>.
+// Uma lista de seletores escondia por engano partes do conteúdo (ex.: <header> do cardápio).
 // botão de ação principal da abertura (o primeiro que existir)
 const BOTAO_PRINCIPAL = '.abertura a.botao, main a[data-agendar], main a[data-pedido], main .botao';
 
@@ -20,7 +23,7 @@ fs.mkdirSync(saida, { recursive: true });
 (async () => {
   const navegador = await chromium.launch();
   for (const [nome, largura, altura] of [['desktop', 1440, 900], ['celular', 390, 844]]) {
-    const ctx = await navegador.newContext({ viewport: { width: largura, height: altura }, reducedMotion: 'reduce', bypassCSP: true });
+    const ctx = await navegador.newContext({ viewport: { width: largura, height: altura }, reducedMotion: 'reduce' });
     const pagina = await ctx.newPage();
     await pagina.clock.setFixedTime(new Date(RELOGIO));
     const erros = [];
@@ -43,7 +46,12 @@ fs.mkdirSync(saida, { recursive: true });
     }
     await pagina.evaluate(() => scrollTo(0, 0));
     await pagina.waitForTimeout(400);
-    await pagina.addStyleTag({ content: `${ESCONDER} { visibility: hidden !important; }` });
+    await pagina.evaluate(() => {
+      for (const el of document.querySelectorAll('body *')) {
+        const pos = getComputedStyle(el).position;
+        if (pos === 'fixed' || (pos === 'sticky' && el.parentElement === document.body)) el.style.visibility = 'hidden';
+      }
+    });
     await pagina.screenshot({ path: `${saida}/${nome}.png`, fullPage: true });
     const larguraExtra = await pagina.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     console.log(`${nome}: altura ${total}px, rolagem horizontal ${larguraExtra}px,`, erros.length ? erros : 'sem erros');
